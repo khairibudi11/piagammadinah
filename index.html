@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Harta Karun Madinah</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background: url('https://www.transparenttextures.com/patterns/aged-paper.png'), #e8dcc4; /* Tekstur kertas kuno */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; flex-direction: column; align-items: center;
+            height: 100vh; overflow: hidden;
+        }
+        h1 {
+            color: #5c4033; font-size: 3rem; margin-top: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2); text-align: center;
+        }
+        .container {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 90%; max-width: 1200px; margin-top: 20px;
+        }
+        .card {
+            background: #8b5a2b; color: white;
+            width: 200px; height: 150px;
+            border-radius: 15px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            cursor: pointer; transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border: 4px dashed #deb887;
+        }
+        .card:active { transform: scale(0.95); }
+        .card.found {
+            background: #2e8b57; /* Berubah hijau jika ditekan */
+            border: 4px solid #fff;
+            animation: pop 0.5s ease;
+        }
+        .card h2 { margin: 0; font-size: 4rem; }
+        .card p { margin: 10px 0 0 0; font-size: 1.2rem; font-weight: bold; text-align: center; padding: 0 10px; display: none; }
+        
+        .card.found h2 { display: none; } /* Sembunyikan angka */
+        .card.found p { display: block; } /* Tampilkan teks */
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        #progress { margin-top: 30px; font-size: 2rem; color: #5c4033; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>🗺️ MISI RAHASIA PIAGAM MADINAH 🗺️</h1>
+    <div id="progress">Gulungan Ditemukan: <span id="count">0</span> / 5</div>
+
+    <div class="container">
+        <div class="card" onclick="reveal(this, 'Hidup Rukun & Toleransi')">
+            <h2>1</h2><p>Teks Terkunci</p>
+        </div>
+        <div class="card" onclick="reveal(this, 'Saling Membantu')">
+            <h2>2</h2><p>Teks Terkunci</p>
+        </div>
+        <div class="card" onclick="reveal(this, 'Menjaga Keamanan')">
+            <h2>3</h2><p>Teks Terkunci</p>
+        </div>
+        <div class="card" onclick="reveal(this, 'Berbuat Adil')">
+            <h2>4</h2><p>Teks Terkunci</p>
+        </div>
+        <div class="card" onclick="reveal(this, 'Musyawarah')">
+            <h2>5</h2><p>Teks Terkunci</p>
+        </div>
+    </div>
+
+    <script>
+        let foundCount = 0;
+        
+        function reveal(element, secretText) {
+            // Jika belum pernah ditekan
+            if (!element.classList.contains('found')) {
+                element.classList.add('found');
+                element.querySelector('p').innerText = secretText;
+                
+                foundCount++;
+                document.getElementById('count').innerText = foundCount;
+
+                if(foundCount === 5) {
+                    setTimeout(() => {
+                        alert("🎉 ALHAMDULILLAH! SEMUA POIN PIAGAM MADINAH TELAH DITEMUKAN! 🎉\nKalian semua anak-anak yang hebat!");
+                    }, 500);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
